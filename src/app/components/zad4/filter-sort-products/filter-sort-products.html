@@ -1,0 +1,38 @@
+<div class="glavni-div">
+    <h1>4. ZADATAK</h1>
+    <h2>Filter & Sort proizvoda</h2>
+
+    <div>
+        <input type="text" placeholder="Pretraži proizvod..." [(ngModel)]="userInput" />
+
+        <select [(ngModel)]="userCategoryChoice">
+            <option value="">Sve kategorije</option>
+            <option *ngFor="let category of categories" [value]="category">{{ category }}</option>
+        </select>
+
+        <input type="number" placeholder="Min cijena" [(ngModel)]="minPrice" />
+        <input type="number" placeholder="Max cijena" [(ngModel)]="maxPrice" />
+
+        <select [(ngModel)]="sortOption">
+            <option value="nameAZ">Naziv (A-Ž)</option>
+            <option value="nameZA">Naziv (Ž-A)</option>
+            <option value="priceGoesUp">Cijena (najniža prvo)</option>
+            <option value="priceGoesDown">Cijena (najviša prvo)</option>
+        </select>
+
+        <button (click)="reset()">Reset</button>
+    </div>
+
+
+    <div>
+        <div *ngIf="filteredProducts.length === 0">
+            <p>Nema proizvoda za prikaz.</p>
+        </div>
+
+        <ul *ngIf="filteredProducts.length > 0">
+            <li *ngFor="let product of filteredProducts">
+                <span>{{product.name}}</span> - {{ product.category }} - {{ product.price }}€
+            </li>
+        </ul>
+    </div>
+</div>

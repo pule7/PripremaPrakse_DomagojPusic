@@ -1,0 +1,28 @@
+.glavni-div {
+    width: 40rem;
+    margin: 3rem auto;
+    padding: 0.5rem;
+    text-align: center;
+    background-color: aquamarine;
+    border-radius: 8px;
+}
+
+h2 {
+    margin-left: 3.5rem;
+}
+
+ul {
+    width: 20rem;
+    list-style: none;
+    padding-left: 9.5rem;
+    text-align: left;
+    margin: 1rem auto;
+}
+
+input {
+    margin-left: 6.7rem;
+}
+
+span {
+    font-weight: 800;
+}

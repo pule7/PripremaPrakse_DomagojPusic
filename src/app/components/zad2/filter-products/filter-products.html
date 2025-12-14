@@ -1,0 +1,21 @@
+<div class="glavni-div">
+  <h1>2. ZADATAK</h1>
+  <h2>Pretraži proizvode</h2>
+
+  <input type="text" placeholder="Pretraži proizvod..." [(ngModel)]="userInput" />
+
+  <div>
+
+    <div *ngIf="filteredProducts.length === 0">
+      <p>Nema proizvoda za prikaz.</p>
+    </div>
+
+    <ul *ngIf="filteredProducts.length > 0">
+      <li *ngFor="let product of filteredProducts">
+        <strong>{{ product.name }}</strong>
+        ({{ product.category }}) - {{ product.price }}€
+      </li>
+    </ul>
+
+  </div>
+</div>
